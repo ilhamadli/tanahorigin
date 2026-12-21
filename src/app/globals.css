@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-montserrat), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --alabaster: #f8f5f0;
+  --alabaster-border: #e6e0d7;
+  --navy: #0d1e31;
+  --navy-deep: #081320;
+  --navy-muted: #b6c7d9;
+  --terracotta: #c24d22;
+  --terracotta-dark: #a63e18;
+  --terracotta-on-dark: #e8845c;
+  --soil: #7a4b2a;
+  --ink: #0d1e31;
+  --ink-muted: #4b5a68;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background-color: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  caret-color: var(--terracotta);
+}
+
+::selection {
+  background-color: #c24d22;
+  color: #ffffff;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+a,
+button,
+input,
+select,
+textarea,
+summary {
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-scrim {
+  background: linear-gradient(
+    105deg,
+    rgba(8, 19, 32, 0.88) 0%,
+    rgba(13, 30, 49, 0.72) 48%,
+    rgba(13, 30, 49, 0.28) 100%
+  );
+}
+
+/* Modern Web Guidance: Validate input only after user interaction (:user-invalid) */
+.form-field :is(input, select, textarea):user-invalid {
+  border-color: #b91c1c;
+  background-color: #fef2f2;
+}
+
+.form-field :is(input, select, textarea):user-valid:not([type="checkbox"]) {
+  border-color: #2f6f4e;
+}
+
+.form-field .field-error {
+  display: none;
+  color: #b91c1c;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.form-field :is(input, select, textarea):user-invalid + .field-error {
+  display: block;
+}

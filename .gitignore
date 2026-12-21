@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.env
+.env.local
+.env.*.local
+.gemini
+.impeccable
+*.log
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo
