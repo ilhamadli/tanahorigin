@@ -1,22 +1,39 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-montserrat), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-ibm-plex-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 :root {
-  --alabaster: #f8f5f0;
-  --alabaster-border: #e6e0d7;
-  --navy: #0d1e31;
-  --navy-deep: #081320;
-  --navy-muted: #b6c7d9;
-  --terracotta: #c24d22;
-  --terracotta-dark: #a63e18;
-  --terracotta-on-dark: #e8845c;
-  --soil: #7a4b2a;
-  --ink: #0d1e31;
-  --ink-muted: #4b5a68;
+  /* Surfaces */
+  --surface-canvas: #F6F3EC;
+  --surface-paper: #FFFFFF;
+  --surface-navy: #0D1E31;
+  --surface-navy-deep: #081320;
+
+  /* Ink */
+  --ink-primary: #0D1E31;
+  --ink-secondary: #485665;
+  --ink-muted: #6E7B88;
+  --ink-on-dark: #F6F3EC;
+  --ink-on-dark-muted: #A9BACB;
+
+  /* Accent */
+  --accent: #C24D22;
+  --accent-hover: #A63E18;
+  --accent-on-dark: #E07348;
+
+  /* Hairlines */
+  --rule-light: #DCD6CA;
+  --rule-strong: #0D1E31;
+  --rule-dark: rgba(246, 243, 236, 0.16);
+
+  /* Geometry */
+  --radius-none: 0px;
+  --radius-control: 2px;
+  --shadow-none: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -26,15 +43,15 @@
 }
 
 body {
-  background-color: #ffffff;
-  color: var(--ink);
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
   font-family: var(--font-sans);
-  caret-color: var(--terracotta);
+  caret-color: var(--accent);
 }
 
 ::selection {
-  background-color: #c24d22;
-  color: #ffffff;
+  background-color: var(--accent);
+  color: var(--surface-paper);
 }
 
 h1,
@@ -56,7 +73,7 @@ summary {
 }
 
 :focus-visible {
-  outline: 2px solid var(--terracotta);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -68,16 +85,21 @@ section[id] {
   font-variant-numeric: tabular-nums;
 }
 
+.font-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
 .hero-scrim {
   background: linear-gradient(
-    105deg,
-    rgba(8, 19, 32, 0.88) 0%,
-    rgba(13, 30, 49, 0.72) 48%,
-    rgba(13, 30, 49, 0.28) 100%
+    90deg,
+    rgba(8, 19, 32, 0.62) 0%,
+    rgba(13, 30, 49, 0.44) 50%,
+    rgba(13, 30, 49, 0.25) 100%
   );
 }
 
-/* Modern Web Guidance: Validate input only after user interaction (:user-invalid) */
+/* Validate input only after user interaction (:user-invalid) */
 .form-field :is(input, select, textarea):user-invalid {
   border-color: #b91c1c;
   background-color: #fef2f2;

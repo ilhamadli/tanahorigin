@@ -18,8 +18,8 @@ export function SiteHeader() {
   const isRfqPage = pathname === "/rfq";
   const isSupplierPage = pathname === "/supplier-registration";
 
-  // Floating transparent over dark hero on Home when at top; crisp solid white on scroll or inner pages
-  const transparent = isHome && !scrolled && !drawerOpen;
+  // Deep navy over the Hero on Home; transitions to warm stone/bone canvas on scroll or inner pages
+  const overHero = isHome && !scrolled && !drawerOpen;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -57,20 +57,20 @@ export function SiteHeader() {
       className={`${
         isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"
       } z-40 transition-colors duration-200 ${
-        transparent
-          ? "bg-transparent border-b border-white/10 text-white"
-          : "bg-white border-b border-[#E6E0D7] text-[#0D1E31]"
+        overHero
+          ? "bg-[var(--surface-navy)] border-b border-[var(--rule-dark)] text-[var(--ink-on-dark)]"
+          : "bg-[var(--surface-canvas)] border-b border-[var(--rule-light)] text-[var(--ink-primary)]"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-4">
-        <Link href="/" className="shrink-0 rounded">
-          <Logo variant={transparent ? "reversed" : "primary"} />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <Link href="/" className="shrink-0">
+          <Logo variant={overHero ? "reversed" : "primary"} />
         </Link>
 
-        {/* Desktop Nav */}
+        {/* Desktop Nav — 4 plain links */}
         <nav
-          className={`hidden md:flex items-center gap-7 text-sm font-medium ${
-            transparent ? "text-white/90" : "text-[#0D1E31]"
+          className={`hidden md:flex items-center gap-8 text-sm font-medium ${
+            overHero ? "text-[var(--ink-on-dark)]/90" : "text-[var(--ink-primary)]"
           }`}
           aria-label="Primary"
         >
@@ -81,10 +81,10 @@ export function SiteHeader() {
               aria-current={item.active ? "page" : undefined}
               className={`transition-colors ${
                 item.active
-                  ? "text-[#C24D22] font-semibold underline underline-offset-4"
-                  : transparent
-                  ? "hover:text-[#E8845C]"
-                  : "hover:text-[#C24D22]"
+                  ? "text-[var(--accent)] underline underline-offset-4"
+                  : overHero
+                    ? "hover:text-[var(--accent-on-dark)]"
+                    : "hover:text-[var(--accent)]"
               }`}
             >
               {item.label}
@@ -92,14 +92,10 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        {/* Desktop Actions */}
-        <div className="hidden md:flex items-center gap-3 shrink-0">
+        {/* Desktop Actions — Minimal EN / ID text toggle + sharp 2px RFQ button */}
+        <div className="hidden md:flex items-center gap-5 shrink-0">
           <div
-            className={`inline-flex rounded-md p-0.5 text-xs border ${
-              transparent
-                ? "bg-[#081320]/50 border-white/20"
-                : "bg-[#F8F5F0] border-[#E6E0D7]"
-            }`}
+            className="inline-flex items-center gap-1.5 font-data text-xs tracking-[0.06em]"
             role="group"
             aria-label="Language switcher"
           >
@@ -108,31 +104,37 @@ export function SiteHeader() {
               onClick={() => setLocale("en")}
               aria-pressed={locale === "en"}
               aria-label={t.nav.switchToEn}
-              className={`px-2.5 py-1 rounded-[4px] font-semibold transition ${
+              className={`cursor-pointer transition-colors ${
                 locale === "en"
-                  ? transparent
-                    ? "bg-white text-[#0D1E31]"
-                    : "bg-[#0D1E31] text-white"
-                  : transparent
-                  ? "text-white/80 hover:text-white"
-                  : "text-[#4B5A68] hover:text-[#0D1E31]"
+                  ? overHero
+                    ? "text-[var(--ink-on-dark)] underline underline-offset-4"
+                    : "text-[var(--ink-primary)] underline underline-offset-4"
+                  : overHero
+                    ? "text-[var(--ink-on-dark-muted)] hover:text-[var(--ink-on-dark)]"
+                    : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
               }`}
             >
               EN
             </button>
+            <span
+              className={overHero ? "text-[var(--ink-on-dark-muted)]/50" : "text-[var(--rule-light)]"}
+              aria-hidden="true"
+            >
+              /
+            </span>
             <button
               type="button"
               onClick={() => setLocale("id")}
               aria-pressed={locale === "id"}
               aria-label={t.nav.switchToId}
-              className={`px-2.5 py-1 rounded-[4px] font-semibold transition ${
+              className={`cursor-pointer transition-colors ${
                 locale === "id"
-                  ? transparent
-                    ? "bg-white text-[#0D1E31]"
-                    : "bg-[#0D1E31] text-white"
-                  : transparent
-                  ? "text-white/80 hover:text-white"
-                  : "text-[#4B5A68] hover:text-[#0D1E31]"
+                  ? overHero
+                    ? "text-[var(--ink-on-dark)] underline underline-offset-4"
+                    : "text-[var(--ink-primary)] underline underline-offset-4"
+                  : overHero
+                    ? "text-[var(--ink-on-dark-muted)] hover:text-[var(--ink-on-dark)]"
+                    : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
               }`}
             >
               ID
@@ -142,21 +144,17 @@ export function SiteHeader() {
           {!isRfqPage && (
             <Link
               href="/rfq"
-              className="px-5 py-2.5 rounded-md bg-[#C24D22] hover:bg-[#A63E18] text-white text-sm font-semibold transition-colors"
+              className="px-4 py-2 rounded-[2px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-medium transition-colors shadow-none"
             >
               {t.nav.requestQuote}
             </Link>
           )}
         </div>
 
-        {/* Mobile Controls (44px touch targets) */}
-        <div className="flex md:hidden items-center gap-2">
+        {/* Mobile Controls */}
+        <div className="flex md:hidden items-center gap-3">
           <div
-            className={`inline-flex rounded-md p-0.5 text-xs border ${
-              transparent
-                ? "bg-[#081320]/50 border-white/20"
-                : "bg-[#F8F5F0] border-[#E6E0D7]"
-            }`}
+            className="inline-flex items-center gap-1.5 font-data text-xs tracking-[0.06em]"
             role="group"
             aria-label="Language switcher"
           >
@@ -165,31 +163,37 @@ export function SiteHeader() {
               onClick={() => setLocale("en")}
               aria-pressed={locale === "en"}
               aria-label={t.nav.switchToEn}
-              className={`min-h-[40px] px-2.5 rounded-[4px] font-semibold transition ${
+              className={`min-h-[40px] px-1 transition-colors ${
                 locale === "en"
-                  ? transparent
-                    ? "bg-white text-[#0D1E31]"
-                    : "bg-[#0D1E31] text-white"
-                  : transparent
-                  ? "text-white/80"
-                  : "text-[#4B5A68]"
+                  ? overHero
+                    ? "text-[var(--ink-on-dark)] underline underline-offset-4"
+                    : "text-[var(--ink-primary)] underline underline-offset-4"
+                  : overHero
+                    ? "text-[var(--ink-on-dark-muted)]"
+                    : "text-[var(--ink-muted)]"
               }`}
             >
               EN
             </button>
+            <span
+              className={overHero ? "text-[var(--ink-on-dark-muted)]/50" : "text-[var(--rule-light)]"}
+              aria-hidden="true"
+            >
+              /
+            </span>
             <button
               type="button"
               onClick={() => setLocale("id")}
               aria-pressed={locale === "id"}
               aria-label={t.nav.switchToId}
-              className={`min-h-[40px] px-2.5 rounded-[4px] font-semibold transition ${
+              className={`min-h-[40px] px-1 transition-colors ${
                 locale === "id"
-                  ? transparent
-                    ? "bg-white text-[#0D1E31]"
-                    : "bg-[#0D1E31] text-white"
-                  : transparent
-                  ? "text-white/80"
-                  : "text-[#4B5A68]"
+                  ? overHero
+                    ? "text-[var(--ink-on-dark)] underline underline-offset-4"
+                    : "text-[var(--ink-primary)] underline underline-offset-4"
+                  : overHero
+                    ? "text-[var(--ink-on-dark-muted)]"
+                    : "text-[var(--ink-muted)]"
               }`}
             >
               ID
@@ -200,13 +204,19 @@ export function SiteHeader() {
             ref={toggleBtnRef}
             type="button"
             onClick={() => setDrawerOpen((prev) => !prev)}
-            className={`min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-md ${
-              transparent ? "bg-white text-[#0D1E31]" : "bg-[#0D1E31] text-white"
+            className={`min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[2px] border transition-colors ${
+              overHero
+                ? "border-[var(--rule-dark)] text-[var(--ink-on-dark)] hover:bg-[var(--surface-navy-deep)]"
+                : "border-[var(--rule-light)] text-[var(--ink-primary)] hover:bg-[var(--surface-paper)]"
             }`}
             aria-expanded={drawerOpen}
             aria-label={drawerOpen ? t.nav.close : t.nav.menu}
           >
-            {drawerOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
+            {drawerOpen ? (
+              <X className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
@@ -219,7 +229,7 @@ export function SiteHeader() {
             onClick={() => closeDrawer(true)}
             aria-hidden="true"
           />
-          <div className="relative z-40 md:hidden bg-white border-b border-[#E6E0D7] px-4 py-5 space-y-4 text-[#0D1E31]">
+          <div className="relative z-40 md:hidden bg-[var(--surface-canvas)] border-b border-[var(--rule-light)] px-4 py-5 space-y-4 text-[var(--ink-primary)]">
             <nav className="flex flex-col" aria-label="Mobile navigation">
               {navItems.map((item) => (
                 <Link
@@ -227,8 +237,8 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={item.active ? "page" : undefined}
                   onClick={() => closeDrawer(false)}
-                  className={`py-3 border-b border-[#F2EFEA] text-sm font-medium ${
-                    item.active ? "text-[#C24D22] font-semibold" : "text-[#0D1E31]"
+                  className={`py-3 border-b border-[var(--rule-light)] text-sm font-medium ${
+                    item.active ? "text-[var(--accent)]" : "text-[var(--ink-primary)]"
                   }`}
                 >
                   {item.label}
@@ -239,7 +249,7 @@ export function SiteHeader() {
               <Link
                 href="/rfq"
                 onClick={() => closeDrawer(false)}
-                className="block w-full py-3 rounded-md bg-[#C24D22] hover:bg-[#A63E18] text-white text-sm font-semibold text-center transition-colors"
+                className="block w-full py-3 rounded-[2px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-medium text-center transition-colors shadow-none"
               >
                 {t.nav.requestQuote}
               </Link>

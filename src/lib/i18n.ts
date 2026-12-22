@@ -17,11 +17,11 @@ export interface CommodityDossier {
 
 export interface OriginMapNode {
   id: number;
+  unLocode: string;
   shortLabel: string;
   name: string;
   role: string;
-  x: number;
-  y: number;
+  exportMode: string;
   commodities: string;
   detail: string;
 }
@@ -30,10 +30,10 @@ export const translations = {
   en: {
     nav: {
       commodities: "Commodities",
-      originMap: "Origin Map",
+      originMap: "Corridors",
       process: "Process",
       compliance: "Compliance",
-      forSuppliers: "For Suppliers",
+      forSuppliers: "Suppliers",
       requestQuote: "Request Quote",
       menu: "Menu",
       close: "Close",
@@ -47,18 +47,18 @@ export const translations = {
       ctaPrimary: "Request Quote (RFQ)",
       ctaSecondary: "Company Profile PDF",
       downloadingHint: "Download started",
-      heroImageAlt: "Indonesian maritime container port and moored cargo vessel at dawn",
+      heroImageAlt: "Bundled Indonesian vanilla beans, stacked natural rubber sheets, and burlap sacks on a wooden curing-house table in natural window light",
       strip: [
         "Direct Producer Curation",
         "Batch COA · SGS / Sucofindo",
         "FOB · CIF · CFR",
-        "1-Day WIB Response",
+        "1 Business Day Response",
       ],
     },
     manifesto: {
-      lead: "We work where the product comes from — ",
-      highlight: "not from a desk in between.",
+      headline: "We work where the product comes from, not from a desk in between.",
       body: "Tanah Origin connects global industrial buyers with vetted Indonesian cooperatives, processors, and mills. Every lot is inspected at origin, tested before loading, and shipped with clean export documentation.",
+      caption: "FIELD QC · ON-SITE COOPERATIVE & MILL VERIFICATION PRIOR TO LOT ALLOCATION",
       proofs: [
         {
           title: "Verified in person",
@@ -98,7 +98,7 @@ export const translations = {
           ],
           docs: "COA · COO · Phytosanitary · Grading Sheet",
           image: "/images/div-agricultural.jpg",
-          imageAlt: "Cured dark Indonesian vanilla beans arranged beside raw natural rubber sheets",
+          imageAlt: "Cured dark Indonesian Planifolia vanilla beans bundled with natural twine",
           rfqSpecPresets: [
             "Gourmet Grade A (Moisture 30–35%, 16cm+)",
             "Extraction Grade B (Moisture 18–22%)",
@@ -120,8 +120,8 @@ export const translations = {
             { label: "Packing", value: "35 kg bales · 1.26 MT shrink pallets" },
           ],
           docs: "COA · COO · Weight & Packing List",
-          image: "/images/div-agricultural.jpg",
-          imageAlt: "Raw Indonesian natural rubber sheets and cured agricultural commodities",
+          image: "/images/div-rubber.jpg",
+          imageAlt: "Stacked Indonesian SIR 20 natural rubber bales in a clean export processing warehouse",
           rfqSpecPresets: [
             "SIR 20 — 1×20ft container (20.16 MT)",
             "SIR 10 — Industrial compound grade",
@@ -179,49 +179,60 @@ export const translations = {
     originMap: {
       title: "Rooted across Indonesia. Connected to global ports.",
       subtitle:
-        "Select any sourcing corridor or export loading port on the archipelago map to inspect active commodity lanes.",
-      mapAriaLabel: "Interactive Indonesian commodity sourcing and export port map",
+        "Select a loading port or sourcing corridor below to inspect active commodity lanes and export modes.",
+      tableHeaders: {
+        locode: "UN/LOCODE",
+        corridor: "Corridor / Hub",
+        commodities: "Active Commodities",
+        mode: "Export Mode",
+        role: "Role",
+      },
+      readoutLabels: {
+        commodities: "Active Commodities",
+        mode: "Export Mode",
+        operations: "Desk Operations",
+      },
       nodes: [
         {
           id: 0,
+          unLocode: "IDBLW",
           shortLabel: "Belawan",
           name: "Belawan & Sumatra Corridor",
           role: "Sourcing & Loading Port",
-          x: 155,
-          y: 120,
+          exportMode: "20ft / 40ft FCL",
           commodities: "Natural Rubber (SIR 10/20) · Coconut Biomass",
           detail:
             "Primary Sumatra origination and export loading hub serving European, South Asian, and East Asian industrial rubber buyers.",
         },
         {
           id: 1,
+          unLocode: "IDJKT",
           shortLabel: "Tanjung Priok",
           name: "Tanjung Priok · Jakarta Export Desk",
-          role: "Headquarters & Main Container Port",
-          x: 270,
-          y: 222,
+          role: "HQ & Main Container Port",
+          exportMode: "FCL · Air Consolidation",
           commodities: "All 4 Divisions · Lab QC Coordination",
           detail:
             "Central Tanah Origin export desk handling producer verification, Sucofindo/SGS inspection coordination, and containerized export clearance.",
         },
         {
           id: 2,
+          unLocode: "IDSUB",
           shortLabel: "Tanjung Perak",
           name: "Tanjung Perak · East & Central Java",
           role: "Agro-Industrial & Biomass Hub",
-          x: 350,
-          y: 235,
+          exportMode: "Flexitank · ISO · FCL",
           commodities: "Cane Molasses · Coconut Shell Charcoal Briquettes",
           detail:
             "Direct proximity to major Javanese sugar mills and coconut charcoal factories with Flexitank, ISO tank, and 20ft/40ft FCL export capacity.",
         },
         {
           id: 3,
+          unLocode: "IDMKS",
           shortLabel: "Sulawesi",
-          name: "Sulawesi & Eastern Islands",
+          name: "Makassar · Sulawesi & Eastern Islands",
           role: "Agricultural Origin Corridor",
-          x: 475,
-          y: 155,
+          exportMode: "Air Cargo · FCL",
           commodities: "Indonesian Vanilla Beans (Planifolia / Tahitensis)",
           detail:
             "Cooperative curing networks producing traceable gourmet and extraction-grade vanilla lots consolidated for air and sea export.",
@@ -427,10 +438,10 @@ export const translations = {
   id: {
     nav: {
       commodities: "Komoditas",
-      originMap: "Peta Sumber",
+      originMap: "Koridor",
       process: "Alur Kerja",
       compliance: "Kepatuhan",
-      forSuppliers: "Untuk Pemasok",
+      forSuppliers: "Pemasok",
       requestQuote: "Ajukan RFQ",
       menu: "Menu",
       close: "Tutup",
@@ -444,7 +455,7 @@ export const translations = {
       ctaPrimary: "Ajukan RFQ",
       ctaSecondary: "Profil Perusahaan PDF",
       downloadingHint: "Unduhan dimulai",
-      heroImageAlt: "Pelabuhan peti kemas maritim Indonesia dan kapal kargo saat fajar",
+      heroImageAlt: "Ikat biji vanila Indonesia, tumpukan lembaran karet alam, dan karung goni di atas meja kayu rumah pengeringan dengan cahaya jendela alami",
       strip: [
         "Kurasi Langsung di Sumber",
         "COA Batch · SGS / Sucofindo",
@@ -453,9 +464,9 @@ export const translations = {
       ],
     },
     manifesto: {
-      lead: "Kami bekerja langsung di lokasi sumber — ",
-      highlight: "bukan sekadar perantara di meja.",
+      headline: "Kami bekerja langsung di lokasi sumber, bukan sekadar perantara di meja.",
       body: "Tanah Origin menghubungkan pembeli industri global dengan koperasi, pengolah, dan pabrik Indonesia terverifikasi. Setiap lot diperiksa di sumber, diuji sebelum muat, dan dikirim dengan dokumen ekspor yang rapi.",
+      caption: "QC LAPANGAN · VERIFIKASI LANGSUNG KOPERASI & PABRIK SEBELUM ALOKASI LOT",
       proofs: [
         {
           title: "Verifikasi di lokasi",
@@ -495,7 +506,7 @@ export const translations = {
           ],
           docs: "COA · COO · Phytosanitary · Laporan Grading",
           image: "/images/div-agricultural.jpg",
-          imageAlt: "Biji vanila Indonesia terkurasi bersama lembaran karet alam mentah",
+          imageAlt: "Biji vanila Planifolia Indonesia terkurasi yang diikat dengan tali alami",
           rfqSpecPresets: [
             "Gourmet Grade A (Kadar air 30–35%, 16cm+)",
             "Extraction Grade B (Kadar air 18–22%)",
@@ -517,8 +528,8 @@ export const translations = {
             { label: "Kemasan", value: "Bal 35 kg · palet 1,26 MT" },
           ],
           docs: "COA · COO · Daftar Berat & Kemasan",
-          image: "/images/div-agricultural.jpg",
-          imageAlt: "Lembaran karet alam mentah Indonesia dan komoditas pertanian",
+          image: "/images/div-rubber.jpg",
+          imageAlt: "Tumpukan bal karet alam Indonesia SIR 20 di gudang pengolahan ekspor",
           rfqSpecPresets: [
             "SIR 20 — 1×20ft kontainer (20,16 MT)",
             "SIR 10 — Grade kompon industri",
@@ -576,49 +587,60 @@ export const translations = {
     originMap: {
       title: "Berakar di Nusantara. Terhubung ke pelabuhan dunia.",
       subtitle:
-        "Pilih koridor sumber atau pelabuhan muat pada peta Indonesia untuk melihat jalur pasokan aktif kami.",
-      mapAriaLabel: "Peta interaktif wilayah sumber komoditas dan pelabuhan ekspor Indonesia",
+        "Pilih pelabuhan muat atau koridor sumber di bawah untuk melihat jalur komoditas dan moda ekspor aktif kami.",
+      tableHeaders: {
+        locode: "UN/LOCODE",
+        corridor: "Koridor / Hub",
+        commodities: "Komoditas Aktif",
+        mode: "Moda Ekspor",
+        role: "Peran",
+      },
+      readoutLabels: {
+        commodities: "Komoditas Aktif",
+        mode: "Moda Ekspor",
+        operations: "Operasional Meja",
+      },
       nodes: [
         {
           id: 0,
+          unLocode: "IDBLW",
           shortLabel: "Belawan",
           name: "Koridor Belawan & Sumatra",
           role: "Wilayah Sumber & Pelabuhan Muat",
-          x: 155,
-          y: 120,
+          exportMode: "20ft / 40ft FCL",
           commodities: "Karet Alam (SIR 10/20) · Biomassa Kelapa",
           detail:
             "Pusat pasokan dan pelabuhan muat utama Sumatra yang melayani pembeli karet industri di Eropa, Asia Selatan, dan Asia Timur.",
         },
         {
           id: 1,
+          unLocode: "IDJKT",
           shortLabel: "Tanjung Priok",
           name: "Tanjung Priok · Meja Ekspor Jakarta",
           role: "Kantor Pusat & Pelabuhan Kontainer Utama",
-          x: 270,
-          y: 222,
+          exportMode: "FCL · Konsolidasi Udara",
           commodities: "Semua 4 Divisi · Koordinasi Uji Lab QC",
           detail:
             "Meja ekspor pusat Tanah Origin untuk verifikasi produsen, koordinasi inspeksi Sucofindo/SGS, dan pengurusan ekspor peti kemas.",
         },
         {
           id: 2,
+          unLocode: "IDSUB",
           shortLabel: "Tanjung Perak",
           name: "Tanjung Perak · Jawa Timur & Tengah",
           role: "Hub Agro-Industri & Biomassa",
-          x: 350,
-          y: 235,
+          exportMode: "Flexitank · ISO · FCL",
           commodities: "Tetes Tebu (Molasses) · Briket Arang Kelapa",
           detail:
             "Akses langsung ke pabrik gula dan produsen briket kelapa utama di Jawa dengan kapasitas ekspor Flexitank, ISO tank, dan FCL 20ft/40ft.",
         },
         {
           id: 3,
+          unLocode: "IDMKS",
           shortLabel: "Sulawesi",
-          name: "Sulawesi & Kepulauan Timur",
+          name: "Makassar · Sulawesi & Kepulauan Timur",
           role: "Koridor Sumber Pertanian",
-          x: 475,
-          y: 155,
+          exportMode: "Kargo Udara · FCL",
           commodities: "Biji Vanila Indonesia (Planifolia / Tahitensis)",
           detail:
             "Jaringan koperasi pengeringan yang menghasilkan lot vanila gourmet dan ekstraksi terlacak untuk pengiriman udara dan laut.",
