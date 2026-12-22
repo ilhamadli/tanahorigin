@@ -31,7 +31,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: "Tanah Origin Indonesia — Indonesia Commodity Sourcing Partner",
+    default: "Tanah Origin Indonesia | Indonesian Commodity Sourcing Partner",
     template: "%s | Tanah Origin Indonesia",
   },
   description:
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     type: "website",
     url: siteConfig.siteUrl,
     siteName: siteConfig.name,
-    title: "Tanah Origin Indonesia — Verified Indonesian Commodities",
+    title: "Tanah Origin Indonesia | Verified Indonesian Commodities",
     description:
       "From Indonesian soil to your port. Direct sourcing, batch QC, and export compliance for global industrial buyers.",
     images: [
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tanah Origin Indonesia — Verified Indonesian Commodities",
+    title: "Tanah Origin Indonesia | Verified Indonesian Commodities",
     description: "From Indonesian soil to your port.",
     images: ["/brand/tanah-origin-logo.png"],
   },

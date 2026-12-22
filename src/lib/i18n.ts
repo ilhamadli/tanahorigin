@@ -63,11 +63,11 @@ export const translations = {
       proofs: [
         {
           title: "Verified in person",
-          desc: "Every cooperative, curing house, and mill is visited on site before we confirm volumes or dates.",
+          desc: "We visit every cooperative, curing house, and mill on site before confirming volumes or dates.",
         },
         {
           title: "Tested per batch",
-          desc: "Moisture, Brix, ash content, or SIR grade is verified with lab reports attached prior to loading.",
+          desc: "We verify moisture, Brix, ash content, or SIR grade with batch lab reports before loading.",
         },
         {
           title: "Single export desk",
@@ -78,10 +78,10 @@ export const translations = {
     commodities: {
       title: "Our natural commodities",
       subtitle:
-        "Explore our four active Indonesian export lines. Select a commodity to view specifications, packaging, and required export documents.",
+        "Four active Indonesian export lines. Select a commodity to view grades, packing, and export documents.",
       hsLabel: "HS",
       docsLabel: "Documents",
-      inquirePrefix: "Request Quote —",
+      inquirePrefix: "Request Quote:",
       items: [
         {
           slug: "vanilla-beans",
@@ -124,8 +124,8 @@ export const translations = {
           image: "/images/div-rubber.jpg",
           imageAlt: "Stacked Indonesian SIR 20 natural rubber bales in a clean export processing warehouse",
           rfqSpecPresets: [
-            "SIR 20 — 1×20ft container (20.16 MT)",
-            "SIR 10 — Industrial compound grade",
+            "SIR 20: 1×20ft container (20.16 MT)",
+            "SIR 10: Industrial compound grade",
             "FOB Belawan / Palembang / Tanjung Priok",
           ],
         },
@@ -137,7 +137,7 @@ export const translations = {
           hsCode: "1703.10",
           name: "Industrial Cane Molasses",
           summary:
-            "High-Brix cane molasses curated directly from Indonesian sugar mills for animal feed compounding, fermentation plants, and commercial distilleries.",
+            "High-Brix cane molasses sourced directly from Indonesian sugar mills for animal feed compounding, fermentation plants, and commercial distilleries.",
           specs: [
             { label: "Brix / Sugar", value: "Brix ≥ 78–82° · Total sugar ≥ 48%" },
             { label: "Supply Mode", value: "20ft Flexitank · ISO Tank · IBC" },
@@ -147,9 +147,9 @@ export const translations = {
           image: "/images/div-molasses.jpg",
           imageAlt: "Dark viscous cane molasses in a clear laboratory beaker and sealed sample jar",
           rfqSpecPresets: [
-            "Brix ≥ 80° — 20ft Flexitank (~22 MT)",
-            "Feed-grade molasses — Monthly contract",
-            "Fermentation / Distillery grade — Bulk ISO",
+            "Brix ≥ 80°: 20ft Flexitank (~22 MT)",
+            "Feed-grade molasses: Monthly contract",
+            "Fermentation / Distillery grade: Bulk ISO",
           ],
         },
         {
@@ -160,7 +160,7 @@ export const translations = {
           hsCode: "4402.90",
           name: "Coconut Shell Charcoal Briquettes",
           summary:
-            "Dense, low-ash coconut shell charcoal briquettes engineered for shisha distributors, BBQ importers, and global private-label OEM brands.",
+            "Dense, low-ash coconut shell charcoal briquettes produced for shisha distributors, BBQ importers, and global private-label OEM brands.",
           specs: [
             { label: "Ash / Carbon", value: "Ash < 2.5% · Fixed carbon > 75%" },
             { label: "Heat / Burn", value: "~7,200 kcal/kg · 90–120 min" },
@@ -172,7 +172,7 @@ export const translations = {
           rfqSpecPresets: [
             "Shisha Cube 25mm (Ash < 2.5%, White Ash)",
             "BBQ Hexagonal / Pillow Briquettes",
-            "Private-label OEM packaging — 1×20ft container",
+            "Private-label OEM packaging: 1×20ft container",
           ],
         },
       ] as CommodityDossier[],
@@ -278,20 +278,20 @@ export const translations = {
       ],
       deckTitle: "Company Profile Deck (PDF)",
       deckBody:
-        "Overview of our four commodity lines, QC checkpoints, and standard export workflow. Direct download — no login required.",
+        "Overview of our four commodity lines, QC checkpoints, and standard export workflow. Direct download, no login required.",
       downloadCta: "Download PDF",
     },
     contact: {
-      title: "Ready to source from Indonesia?",
+      title: "Start a sourcing inquiry",
       buyerBody:
-        "Share your commodity target, technical specs, volume, and destination port. Our Jakarta export desk replies within one business day (WIB).",
+        "Share your commodity target, technical specs, volume, and destination port. Our Jakarta export desk replies within one business day.",
       buyerCta: "Request Quote (RFQ)",
       hoursLabel: "Mon–Fri, 09:00–17:00 WIB (UTC+7)",
       whatsappCta: "WhatsApp Business",
       whatsappPrefill: "Hello Tanah Origin, I would like to inquire about Indonesian commodity sourcing.",
       supplierTitle: "Indonesian producer or mill?",
       supplierBody:
-        "Tanah Origin helps Indonesian producers prepare for export—from documentation and grading to packaging—and connects you with serious international buyers.",
+        "Tanah Origin helps Indonesian producers prepare for export (documentation, grading, and packing) and connects you directly with international buyers.",
       supplierCta: "Become a Supply Partner",
     },
     footer: {
@@ -306,7 +306,7 @@ export const translations = {
       subtitle:
         "Share your required commodity, technical specifications, and destination port. We confirm real availability with producers before issuing a formal quotation.",
       backHome: "Back to home",
-      assuranceSla: "Response within 1 business day (WIB)",
+      assuranceSla: "Response within 1 business day",
       assuranceConf: "Commercial specs & LOIs kept strictly confidential",
       assuranceDirect: "Urgent shipment? Email or WhatsApp our Jakarta desk directly.",
       sectionContact: "1. Contact Information",
@@ -333,13 +333,13 @@ export const translations = {
       volumeErr: "Please enter a numeric volume (e.g., 20).",
       unit: "Unit",
       incoterms: "Preferred Incoterms",
-      incotermsPlaceholder: "— Select Incoterms (optional) —",
+      incotermsPlaceholder: "Select Incoterms (optional)",
       incotermsHelp: "FOB (Free on Board), CIF (Cost, Insurance & Freight), CFR, or Franco (local delivered).",
       destinationPort: "Destination Port / City",
       destinationPlaceholder: "e.g., Port of Rotterdam / Jebel Ali",
       destinationErr: "Please enter your destination port or city.",
       timeline: "Target Delivery Timeline",
-      timelinePlaceholder: "— Select Timeline (optional) —",
+      timelinePlaceholder: "Select Timeline (optional)",
       attachment: "Spec Document or Letter of Intent / LOI (PDF or DOCX, max 5MB)",
       chooseFile: "Choose PDF or DOCX file (max 5MB)",
       removeFile: "Remove file",
@@ -356,7 +356,7 @@ export const translations = {
       networkError: "Network error while submitting your request. Please try again.",
       successTitle: "RFQ Inquiry Received",
       successBody:
-        "Your sourcing inquiry has been logged with our Jakarta export desk and a summary copy has been sent to your email. We will respond within 1 business day (WIB) with confirmed availability.",
+        "Your sourcing inquiry has been logged with our Jakarta export desk and a summary copy has been sent to your email. We will respond within 1 business day with confirmed availability.",
       submitAnother: "Submit another inquiry",
       categories: [
         { value: "Agricultural Commodities", label: "Agricultural Commodities (Vanilla / Natural Rubber)" },
@@ -491,7 +491,7 @@ export const translations = {
         "Pelajari empat lini ekspor aktif kami dari Indonesia. Pilih komoditas untuk melihat spesifikasi, kemasan, dan dokumen ekspor.",
       hsLabel: "HS",
       docsLabel: "Dokumen",
-      inquirePrefix: "Ajukan RFQ —",
+      inquirePrefix: "Ajukan RFQ:",
       items: [
         {
           slug: "vanilla-beans",
@@ -534,8 +534,8 @@ export const translations = {
           image: "/images/div-rubber.jpg",
           imageAlt: "Tumpukan bal karet alam Indonesia SIR 20 di gudang pengolahan ekspor",
           rfqSpecPresets: [
-            "SIR 20 — 1×20ft kontainer (20,16 MT)",
-            "SIR 10 — Grade kompon industri",
+            "SIR 20: 1×20ft kontainer (20,16 MT)",
+            "SIR 10: Grade kompon industri",
             "FOB Belawan / Palembang / Tanjung Priok",
           ],
         },
@@ -557,9 +557,9 @@ export const translations = {
           image: "/images/div-molasses.jpg",
           imageAlt: "Tetes tebu kental dalam gelas ukur laboratorium dan botol sampel kaca",
           rfqSpecPresets: [
-            "Brix ≥ 80° — 20ft Flexitank (~22 MT)",
-            "Grade pakan ternak — Kontrak bulanan",
-            "Grade fermentasi / distileri — ISO Tank",
+            "Brix ≥ 80°: 20ft Flexitank (~22 MT)",
+            "Grade pakan ternak: Kontrak bulanan",
+            "Grade fermentasi / distileri: ISO Tank",
           ],
         },
         {
@@ -582,7 +582,7 @@ export const translations = {
           rfqSpecPresets: [
             "Kubus Shisha 25mm (Abu < 2,5%, Abu Putih)",
             "Briket BBQ Heksagonal / Bantal",
-            "Kemasan OEM Private-Label — 1×20ft kontainer",
+            "Kemasan OEM Private-Label: 1×20ft kontainer",
           ],
         },
       ] as CommodityDossier[],
@@ -692,16 +692,16 @@ export const translations = {
       downloadCta: "Unduh PDF",
     },
     contact: {
-      title: "Siap sourcing dari Indonesia?",
+      title: "Mulai permintaan sourcing",
       buyerBody:
-        "Sampaikan komoditas target, spesifikasi teknis, volume, dan pelabuhan tujuan. Meja ekspor Jakarta kami membalas dalam satu hari kerja (WIB).",
+        "Sampaikan komoditas target, spesifikasi teknis, volume, dan pelabuhan tujuan. Meja ekspor Jakarta kami membalas dalam satu hari kerja.",
       buyerCta: "Ajukan RFQ",
       hoursLabel: "Senin–Jumat, 09.00–17.00 WIB (UTC+7)",
       whatsappCta: "WhatsApp Business",
       whatsappPrefill: "Halo Tanah Origin, saya ingin menanyakan mengenai sourcing komoditas Indonesia.",
       supplierTitle: "Produsen atau pabrik di Indonesia?",
       supplierBody:
-        "Tanah Origin membantu produsen Indonesia siap ekspor—dari dokumen, standar kualitas, hingga kemasan—lalu mempertemukan Anda dengan pembeli luar negeri yang serius.",
+        "Tanah Origin membantu produsen Indonesia menyiapkan dokumen, standar mutu, dan kemasan ekspor, lalu menghubungkan Anda dengan pembeli luar negeri.",
       supplierCta: "Daftar Sebagai Pemasok",
     },
     footer: {
@@ -716,7 +716,7 @@ export const translations = {
       subtitle:
         "Sampaikan komoditas, spesifikasi teknis, dan pelabuhan tujuan. Kami memverifikasi ketersediaan langsung dengan produsen sebelum mengirim penawaran resmi.",
       backHome: "Kembali ke beranda",
-      assuranceSla: "Balasan dalam 1 hari kerja (WIB)",
+      assuranceSla: "Balasan dalam 1 hari kerja",
       assuranceConf: "Spesifikasi komersial & LOI dijaga kerahasiaannya",
       assuranceDirect: "Kebutuhan mendesak? Hubungi email atau WhatsApp meja Jakarta kami.",
       sectionContact: "1. Informasi Kontak",
@@ -743,13 +743,13 @@ export const translations = {
       volumeErr: "Mohon masukkan angka volume (contoh: 20).",
       unit: "Satuan",
       incoterms: "Incoterms Pilihan",
-      incotermsPlaceholder: "— Pilih Incoterms (opsional) —",
+      incotermsPlaceholder: "Pilih Incoterms (opsional)",
       incotermsHelp: "FOB (Free on Board), CIF (Cost, Insurance & Freight), CFR, atau Franco (kirim lokal).",
       destinationPort: "Pelabuhan / Kota Tujuan",
       destinationPlaceholder: "Contoh: Port of Rotterdam / Jebel Ali",
       destinationErr: "Mohon isi pelabuhan atau kota tujuan.",
       timeline: "Target Jadwal Pengiriman",
-      timelinePlaceholder: "— Pilih Jadwal (opsional) —",
+      timelinePlaceholder: "Pilih Jadwal (opsional)",
       attachment: "Dokumen Spesifikasi atau LOI (PDF atau DOCX, maks. 5MB)",
       chooseFile: "Pilih file PDF atau DOCX (maks. 5MB)",
       removeFile: "Hapus file",
@@ -766,7 +766,7 @@ export const translations = {
       networkError: "Gangguan jaringan saat mengirim permintaan. Mohon coba lagi.",
       successTitle: "Permintaan RFQ Diterima",
       successBody:
-        "Permintaan sourcing Anda telah tercatat di meja ekspor Jakarta kami dan salinan ringkasan telah dikirim ke email Anda. Kami akan membalas dalam 1 hari kerja (WIB).",
+        "Permintaan sourcing Anda telah tercatat di meja ekspor Jakarta kami dan salinan ringkasan telah dikirim ke email Anda. Kami akan membalas dalam 1 hari kerja.",
       submitAnother: "Kirim permintaan lain",
       categories: [
         { value: "Agricultural Commodities", label: "Komoditas Pertanian (Vanila / Karet Alam)" },
