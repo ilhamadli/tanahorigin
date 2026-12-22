@@ -16,7 +16,6 @@ export function HomePageClient() {
   const [downloadedFrom, setDownloadedFrom] = useState<string | null>(null);
 
   const waReady = hasConfiguredWhatsApp();
-  const activeCommodity = t.commodities.items[activeCommodityIdx] ?? t.commodities.items[0];
 
   const handleProfileDownload = (location: string) => {
     trackEvent("company_profile_download", { location });
@@ -139,18 +138,14 @@ export function HomePageClient() {
 
           {/* Row 2: Full-width 21:9 unrounded documentary frame + 1px bottom caption bar */}
           <figure className="space-y-0">
-            <div className="relative aspect-[21/9] w-full rounded-none border border-[var(--rule-light)] bg-[var(--surface-paper)] flex items-center justify-center overflow-hidden">
-              {process.env.NODE_ENV !== "production" && (
-                <div className="px-6 py-4 text-center space-y-1.5 max-w-xl">
-                  <div className="font-data text-[11px] uppercase tracking-[0.08em] text-[var(--accent)]">
-                    /public/images/qc-origin-inspection.jpg · 21:9 · min 2400×1028
-                  </div>
-                  <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
-                    Shot brief: Wide documentary shot of field sourcing/curing inspection (grading
-                    vanilla pods or inspecting SIR rubber bales at a cooperative or mill).
-                  </p>
-                </div>
-              )}
+            <div className="relative aspect-[21/9] w-full rounded-none border border-[var(--rule-light)] bg-[var(--surface-paper)] overflow-hidden">
+              <Image
+                src="/images/qc-origin-inspection.jpg"
+                alt={t.manifesto.imageAlt}
+                fill
+                sizes="(max-width: 1280px) 100vw, 1152px"
+                className="object-cover object-center"
+              />
             </div>
             <figcaption className="py-3 border-b border-[var(--rule-light)] font-data text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
               {t.manifesto.caption}
@@ -218,89 +213,88 @@ export function HomePageClient() {
             </div>
           </div>
 
-          {/* Active Commodity Panel — Borderless 12-Col Split (Zero height jump across all tabs) */}
-          <div
-            role="tabpanel"
-            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-2 pb-10 border-b border-[var(--rule-light)] items-stretch"
-          >
-            <div className="lg:col-span-7 relative aspect-[4/3] lg:aspect-auto lg:h-full w-full rounded-none bg-[var(--surface-canvas)] overflow-hidden">
-              <Image
-                src={activeCommodity.image}
-                alt={activeCommodity.imageAlt}
-                fill
-                loading="eager"
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover"
-              />
-            </div>
-
-            {/* Stack all 4 spec panels in one grid cell so height locks to the tallest tab */}
-            <div className="lg:col-span-5 grid">
+          {/* Sliding Commodity Dossier Track (Both image & specs slide horizontally, zero height jump) */}
+          <div className="overflow-hidden border-b border-[var(--rule-light)]" role="tabpanel">
+            <div
+              className="flex items-stretch transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none will-change-transform"
+              style={{ transform: `translate3d(-${activeCommodityIdx * 100}%, 0, 0)` }}
+            >
               {t.commodities.items.map((item, idx) => {
                 const isActive = idx === activeCommodityIdx;
                 return (
                   <div
                     key={item.slug}
                     aria-hidden={!isActive}
-                    className={`col-start-1 row-start-1 flex flex-col justify-between space-y-6 ${
-                      isActive ? "visible" : "invisible pointer-events-none select-none"
-                    }`}
+                    className="w-full shrink-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-2 pb-10 items-stretch"
                   >
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between gap-3 pb-3 border-b border-[var(--rule-light)] font-data text-[11px] uppercase tracking-[0.08em]">
-                        <span className="text-[var(--accent)] font-medium">
-                          {item.divisionLabel}
-                        </span>
-                        <span className="text-[var(--ink-muted)]">
-                          {t.commodities.hsLabel} {item.hsCode}
-                        </span>
-                      </div>
-
-                      <h3 className="font-display font-medium tracking-[-0.02em] text-2xl sm:text-3xl text-[var(--ink-primary)] leading-[1.15]">
-                        {item.name}
-                      </h3>
-
-                      <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
-                        {item.summary}
-                      </p>
-
-                      <dl className="divide-y divide-[var(--rule-light)] border-t border-b border-[var(--rule-light)]">
-                        {item.specs.map((spec) => (
-                          <div
-                            key={spec.label}
-                            className="py-3 grid grid-cols-12 gap-3 items-baseline"
-                          >
-                            <dt className="col-span-4 font-data text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-                              {spec.label}
-                            </dt>
-                            <dd className="col-span-8 font-data text-xs sm:text-[13px] text-[var(--ink-primary)]">
-                              {spec.value}
-                            </dd>
-                          </div>
-                        ))}
-                        <div className="py-3 grid grid-cols-12 gap-3 items-baseline">
-                          <dt className="col-span-4 font-data text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-                            {t.commodities.docsLabel}
-                          </dt>
-                          <dd className="col-span-8 font-data text-xs sm:text-[13px] text-[var(--ink-primary)]">
-                            {item.docs}
-                          </dd>
-                        </div>
-                      </dl>
+                    <div className="lg:col-span-7 relative aspect-[4/3] lg:aspect-auto lg:h-full w-full rounded-none bg-[var(--surface-canvas)] overflow-hidden">
+                      <Image
+                        src={item.image}
+                        alt={item.imageAlt}
+                        fill
+                        loading="eager"
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className="object-cover"
+                      />
                     </div>
 
-                    <div className="pt-1">
-                      <Link
-                        href={`/rfq?commodity=${encodeURIComponent(item.slug)}&category=${encodeURIComponent(item.categoryValue)}`}
-                        tabIndex={isActive ? 0 : -1}
-                        onClick={() => handleCommodityInquire(item.slug)}
-                        className="inline-flex items-center justify-between gap-3 w-full sm:w-auto sm:min-w-[290px] px-6 py-3 rounded-[2px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-medium transition-colors shadow-none"
-                      >
-                        <span>
-                          {t.commodities.inquirePrefix} {item.tabLabel}
-                        </span>
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                      </Link>
+                    <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between gap-3 pb-3 border-b border-[var(--rule-light)] font-data text-[11px] uppercase tracking-[0.08em]">
+                          <span className="text-[var(--accent)] font-medium">
+                            {item.divisionLabel}
+                          </span>
+                          <span className="text-[var(--ink-muted)]">
+                            {t.commodities.hsLabel} {item.hsCode}
+                          </span>
+                        </div>
+
+                        <h3 className="font-display font-medium tracking-[-0.02em] text-2xl sm:text-3xl text-[var(--ink-primary)] leading-[1.15]">
+                          {item.name}
+                        </h3>
+
+                        <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                          {item.summary}
+                        </p>
+
+                        <dl className="divide-y divide-[var(--rule-light)] border-t border-b border-[var(--rule-light)]">
+                          {item.specs.map((spec) => (
+                            <div
+                              key={spec.label}
+                              className="py-3 grid grid-cols-12 gap-3 items-baseline"
+                            >
+                              <dt className="col-span-4 font-data text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+                                {spec.label}
+                              </dt>
+                              <dd className="col-span-8 font-data text-xs sm:text-[13px] text-[var(--ink-primary)]">
+                                {spec.value}
+                              </dd>
+                            </div>
+                          ))}
+                          <div className="py-3 grid grid-cols-12 gap-3 items-baseline">
+                            <dt className="col-span-4 font-data text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+                              {t.commodities.docsLabel}
+                            </dt>
+                            <dd className="col-span-8 font-data text-xs sm:text-[13px] text-[var(--ink-primary)]">
+                              {item.docs}
+                            </dd>
+                          </div>
+                        </dl>
+                      </div>
+
+                      <div className="pt-1">
+                        <Link
+                          href={`/rfq?commodity=${encodeURIComponent(item.slug)}&category=${encodeURIComponent(item.categoryValue)}`}
+                          tabIndex={isActive ? 0 : -1}
+                          onClick={() => handleCommodityInquire(item.slug)}
+                          className="inline-flex items-center justify-between gap-3 w-full sm:w-auto sm:min-w-[290px] px-6 py-3 rounded-[2px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-medium transition-colors shadow-none"
+                        >
+                          <span>
+                            {t.commodities.inquirePrefix} {item.tabLabel}
+                          </span>
+                          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 );
@@ -336,53 +330,56 @@ export function HomePageClient() {
               />
             </div>
 
-            {/* Right 5 cols: Hairline-Ruled Corridor Readout Panel (Zero height jump across all ports) */}
+            {/* Right 5 cols: Hairline-Ruled Sliding Corridor Readout Panel (Zero height jump across all ports) */}
             <div className="lg:col-span-5 lg:border-l lg:border-[var(--rule-light)] lg:pl-8 flex flex-col justify-between space-y-5">
-              <div className="grid">
-                {t.originMap.nodes.map((node, idx) => {
-                  const isActive = idx === activeNodeIdx;
-                  return (
-                    <div
-                      key={node.id}
-                      aria-hidden={!isActive}
-                      className={`col-start-1 row-start-1 space-y-5 ${
-                        isActive ? "visible" : "invisible pointer-events-none select-none"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-3 pb-3 border-b border-[var(--rule-light)] font-data text-[11px] uppercase tracking-[0.08em]">
-                        <span className="text-[var(--accent)] font-medium">{node.unLocode}</span>
-                        <span className="text-[var(--ink-muted)]">{node.role}</span>
+              <div className="overflow-hidden" role="tabpanel">
+                <div
+                  className="flex items-stretch transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none will-change-transform"
+                  style={{ transform: `translate3d(-${activeNodeIdx * 100}%, 0, 0)` }}
+                >
+                  {t.originMap.nodes.map((node, idx) => {
+                    const isActive = idx === activeNodeIdx;
+                    return (
+                      <div
+                        key={node.id}
+                        aria-hidden={!isActive}
+                        className="w-full shrink-0 space-y-5"
+                      >
+                        <div className="flex items-center justify-between gap-3 pb-3 border-b border-[var(--rule-light)] font-data text-[11px] uppercase tracking-[0.08em]">
+                          <span className="text-[var(--accent)] font-medium">{node.unLocode}</span>
+                          <span className="text-[var(--ink-muted)]">{node.role}</span>
+                        </div>
+
+                        <h3 className="font-display font-medium tracking-[-0.02em] text-2xl text-[var(--ink-primary)] leading-[1.15]">
+                          {node.name}
+                        </h3>
+
+                        <dl className="divide-y divide-[var(--rule-light)] border-t border-b border-[var(--rule-light)]">
+                          <div className="py-3 grid grid-cols-12 gap-3 items-baseline">
+                            <dt className="col-span-4 font-data text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+                              {t.originMap.readoutLabels.commodities}
+                            </dt>
+                            <dd className="col-span-8 text-xs sm:text-[13px] text-[var(--ink-primary)] font-medium">
+                              {node.commodities}
+                            </dd>
+                          </div>
+                          <div className="py-3 grid grid-cols-12 gap-3 items-baseline">
+                            <dt className="col-span-4 font-data text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+                              {t.originMap.readoutLabels.mode}
+                            </dt>
+                            <dd className="col-span-8 font-data text-xs sm:text-[13px] text-[var(--ink-primary)]">
+                              {node.exportMode}
+                            </dd>
+                          </div>
+                        </dl>
+
+                        <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                          {node.detail}
+                        </p>
                       </div>
-
-                      <h3 className="font-display font-medium tracking-[-0.02em] text-2xl text-[var(--ink-primary)] leading-[1.15]">
-                        {node.name}
-                      </h3>
-
-                      <dl className="divide-y divide-[var(--rule-light)] border-t border-b border-[var(--rule-light)]">
-                        <div className="py-3 grid grid-cols-12 gap-3 items-baseline">
-                          <dt className="col-span-4 font-data text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-                            {t.originMap.readoutLabels.commodities}
-                          </dt>
-                          <dd className="col-span-8 text-xs sm:text-[13px] text-[var(--ink-primary)] font-medium">
-                            {node.commodities}
-                          </dd>
-                        </div>
-                        <div className="py-3 grid grid-cols-12 gap-3 items-baseline">
-                          <dt className="col-span-4 font-data text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-                            {t.originMap.readoutLabels.mode}
-                          </dt>
-                          <dd className="col-span-8 font-data text-xs sm:text-[13px] text-[var(--ink-primary)]">
-                            {node.exportMode}
-                          </dd>
-                        </div>
-                      </dl>
-
-                      <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
-                        {node.detail}
-                      </p>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
 
               {/* 4-item UN/LOCODE horizontal underline switcher (constant font-medium for 0px width jitter) */}
@@ -451,18 +448,14 @@ export function HomePageClient() {
 
           {/* Documentary Warehouse / Lab QC Frame (16:9 mobile, 21:9 / max-h-420px on lg+) */}
           <figure className="space-y-0">
-            <div className="relative aspect-[16/9] lg:aspect-[21/9] lg:max-h-[420px] w-full rounded-none border border-[var(--rule-light)] bg-[var(--surface-canvas)] flex items-center justify-center overflow-hidden">
-              {process.env.NODE_ENV !== "production" && (
-                <div className="px-6 py-4 text-center space-y-1.5 max-w-xl">
-                  <div className="font-data text-[11px] uppercase tracking-[0.08em] text-[var(--accent)]">
-                    /public/images/qc-lab-sampling.jpg · 16:9 · min 1800×1012
-                  </div>
-                  <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
-                    Shot brief: Documentary shot of batch moisture/Brix testing, container stuffing
-                    supervision, or palletized export cartons with shipping marks.
-                  </p>
-                </div>
-              )}
+            <div className="relative aspect-[16/9] lg:aspect-[21/9] lg:max-h-[420px] w-full rounded-none border border-[var(--rule-light)] bg-[var(--surface-canvas)] overflow-hidden">
+              <Image
+                src="/images/qc-lab-sampling.jpg"
+                alt={t.process.imageAlt}
+                fill
+                sizes="(max-width: 1280px) 100vw, 1152px"
+                className="object-cover object-[50%_68%]"
+              />
             </div>
             <figcaption className="py-3 border-b border-[var(--rule-light)] font-data text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
               PRE-SHIPMENT QC · BATCH SAMPLING, COA VERIFICATION &amp; CONTAINER SEAL SUPERVISION

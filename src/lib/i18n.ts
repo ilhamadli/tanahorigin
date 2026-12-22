@@ -59,6 +59,7 @@ export const translations = {
       headline: "We work where the product comes from, not from a desk in between.",
       body: "Tanah Origin connects global industrial buyers with vetted Indonesian cooperatives, processors, and mills. Every lot is inspected at origin, tested before loading, and shipped with clean export documentation.",
       caption: "FIELD QC · ON-SITE COOPERATIVE & MILL VERIFICATION PRIOR TO LOT ALLOCATION",
+      imageAlt: "Quality inspector measuring cured Indonesian vanilla pods with a vernier caliper inside a timber curing house lined with drying racks and burlap sacks",
       proofs: [
         {
           title: "Verified in person",
@@ -242,6 +243,7 @@ export const translations = {
     process: {
       title: "How every shipment moves from origin to port",
       subtitle: "Four documented checkpoints built for international procurement teams.",
+      imageAlt: "QC inspector logging batch metrics on a stainless-steel warehouse bench beside bundled vanilla beans, sealed molasses sample jars, a digital meter, and palletized export cartons",
       steps: [
         {
           num: "01",
@@ -467,6 +469,7 @@ export const translations = {
       headline: "Kami bekerja langsung di lokasi sumber, bukan sekadar perantara di meja.",
       body: "Tanah Origin menghubungkan pembeli industri global dengan koperasi, pengolah, dan pabrik Indonesia terverifikasi. Setiap lot diperiksa di sumber, diuji sebelum muat, dan dikirim dengan dokumen ekspor yang rapi.",
       caption: "QC LAPANGAN · VERIFIKASI LANGSUNG KOPERASI & PABRIK SEBELUM ALOKASI LOT",
+      imageAlt: "Inspektur mutu mengukur panjang polong vanila Indonesia menggunakan jangka sorong di dalam rumah pengeringan kayu bersama rak jemur dan karung goni",
       proofs: [
         {
           title: "Verifikasi di lokasi",
@@ -650,6 +653,7 @@ export const translations = {
     process: {
       title: "Alur setiap pengiriman dari sumber ke pelabuhan",
       subtitle: "Empat titik kendali terdokumentasi untuk standar pengadaan internasional.",
+      imageAlt: "Inspektur QC mencatat hasil uji batch di meja baja gudang bersama ikat biji vanila, botol sampel tetes tebu berlabel, alat ukur digital, dan karton ekspor di atas palet",
       steps: [
         {
           num: "01",
