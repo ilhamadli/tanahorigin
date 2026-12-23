@@ -157,7 +157,7 @@ export const translations = {
           tabLabel: "Charcoal Briquettes",
           categoryValue: "Biomass Energy",
           divisionLabel: "Biomass Energy",
-          hsCode: "4402.90",
+          hsCode: "4402.20",
           name: "Coconut Shell Charcoal Briquettes",
           summary:
             "Dense, low-ash coconut shell charcoal briquettes produced for shisha distributors, BBQ importers, and global private-label OEM brands.",
@@ -567,7 +567,7 @@ export const translations = {
           tabLabel: "Briket Arang",
           categoryValue: "Biomass Energy",
           divisionLabel: "Energi Biomassa",
-          hsCode: "4402.90",
+          hsCode: "4402.20",
           name: "Briket Arang Tempurung Kelapa",
           summary:
             "Briket arang tempurung kelapa padat rendah abu untuk distributor shisha, importir BBQ, dan merek private-label OEM global.",
