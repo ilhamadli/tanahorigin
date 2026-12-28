@@ -91,12 +91,18 @@ section[id] {
 }
 
 .hero-scrim {
-  background: linear-gradient(
-    90deg,
-    rgba(8, 19, 32, 0.62) 0%,
-    rgba(13, 30, 49, 0.44) 50%,
-    rgba(13, 30, 49, 0.25) 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(8, 19, 32, 0.62) 0%,
+      rgba(13, 30, 49, 0.44) 50%,
+      rgba(13, 30, 49, 0.25) 100%);
+  -webkit-mask-image: linear-gradient(to bottom,
+      #000 0%,
+      #000 50%,
+      transparent 74%);
+  mask-image: linear-gradient(to bottom,
+      #000 0%,
+      #000 50%,
+      transparent 74%);
 }
 
 /* Validate input only after user interaction (:user-invalid) */
@@ -116,6 +122,6 @@ section[id] {
   margin-top: 0.25rem;
 }
 
-.form-field :is(input, select, textarea):user-invalid + .field-error {
+.form-field :is(input, select, textarea):user-invalid+.field-error {
   display: block;
 }

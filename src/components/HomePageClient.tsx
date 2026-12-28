@@ -29,19 +29,31 @@ export function HomePageClient() {
 
   return (
     <div>
-      {/* 1. FULL-BLEED PORT HERO (DARK ANCHOR) */}
+      {/* 1. FULL-BLEED ORIGIN VIDEO HERO (DARK ANCHOR) */}
       <section className="relative min-h-[100svh] flex flex-col justify-between bg-[var(--surface-navy-deep)] text-[var(--ink-on-dark)] overflow-hidden pt-16">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/images/hero-video-poster.jpg"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-center motion-reduce:hidden"
+        >
+          <source src="/vids/hero-origin.mp4" type="video/mp4" />
+        </video>
         <Image
-          src="/images/hero-origin.jpg"
+          src="/images/hero-video-poster.jpg"
           alt={t.hero.heroImageAlt}
           fill
           priority
           fetchPriority="high"
           sizes="100vw"
-          className="object-cover object-center"
+          className="hidden motion-reduce:block object-cover object-center"
         />
         <div
-          className="absolute inset-0 bg-[rgba(8,19,32,0.72)] md:hidden"
+          className="absolute inset-0 bg-gradient-to-b from-[rgba(8,19,32,0.72)] via-[rgba(8,19,32,0.5)] via-55% to-transparent to-75% md:hidden"
           aria-hidden="true"
         />
         <div
